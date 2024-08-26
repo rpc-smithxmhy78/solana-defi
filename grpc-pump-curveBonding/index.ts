@@ -14,7 +14,7 @@ import { tOutPut } from "./utils/transactionOutput";
 import { publicKey } from "@solana/buffer-layout-utils";
 const pumpfun = '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P';
  //YMyDOr87OBzT6TWr 
- const api = 'YMyDOr87OBzT6TWr '
+ const api = 'api'
 const connection = new Connection(`https://rpc.shyft.to?api_key=${api}`, 'confirmed');
   interface SubscribeRequest {
     accounts: { [key: string]: SubscribeRequestFilterAccounts };
@@ -108,8 +108,8 @@ const connection = new Connection(`https://rpc.shyft.to?api_key=${api}`, 'confir
   }
   
   const client = new Client(
-    'https://grpc.us1.shyft.to/',
-    'b9fe2a65-b582-4fba-ac82-3497558b6568',
+    'gRPC REGION URL',
+    'gRPC TOKEN',
     undefined,
   );
   const req = {

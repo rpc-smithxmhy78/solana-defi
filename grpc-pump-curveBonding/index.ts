@@ -14,6 +14,7 @@ import { tOutPut } from "./utils/transactionOutput";
 import { publicKey } from "@solana/buffer-layout-utils";
 import { getTokenInfo } from "./utils/tokenInfo";
 import { getTokenBalance } from "./utils/token";
+import { LIQUIDITY_STATE_LAYOUT_V4 } from "@raydium-io/raydium-sdk";
 const pumpfun = '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P';
 
  const api = 'api'
@@ -53,7 +54,7 @@ const connection = new Connection(`https://rpc.shyft.to?api_key=${api}`, 'confir
     // Handle updates
     stream.on("data", async (data) => {
       try{
-     const result = await tOutPut(data);
+      const result = await tOutPut(data);
      const bondingDetails = await getBondingCurveAddress(result.meta.postTokenBalances);
      const Ca = result.meta.postTokenBalances[0].mint
      const tokenInfo = await getTokenInfo(Ca);
@@ -87,7 +88,7 @@ const connection = new Connection(`https://rpc.shyft.to?api_key=${api}`, 'confir
         current Supply : ${tokenInfo}
       `)
      }
-    }
+   }
   }catch(error){
     if(error){
     }
@@ -127,27 +128,28 @@ const connection = new Connection(`https://rpc.shyft.to?api_key=${api}`, 'confir
     'gRPC TOKEN',
     undefined,
   );
-  const req = {
-    accounts: {},
-    slots: {},
-    transactions: {
-      bondingCurve: {
-        vote: false,
-        failed: false,
-        signature: undefined,
-        accountInclude: [pumpfun], //Address 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
-        accountExclude: [],
-        accountRequired: [],
-      },
+const req = {
+  accounts: {},
+  slots: {},
+  transactions: {
+    bondingCurve: {
+      vote: false,
+      failed: false,
+      signature: undefined,
+      accountInclude: [pumpfun], //Address 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+      accountExclude: [],
+      accountRequired: [],
     },
-    transactionsStatus: {},
-    entry: {},
-    blocks: {},
-    blocksMeta: {},
-    accountsDataSlice: [],
-    ping: undefined,
-    commitment: CommitmentLevel.CONFIRMED, //for receiving confirmed txn updates
-  };
+  },
+  transactionsStatus: {},
+  entry: {},
+  blocks: {},
+  blocksMeta: {},
+  accountsDataSlice: [],
+  ping: undefined,
+  commitment: CommitmentLevel.CONFIRMED, //for receiving confirmed txn updates
+};
+  
   subscribeCommand(client, req);
 async function getBondingCurveAddress(transaction : any[]){
   let bondingCurve;

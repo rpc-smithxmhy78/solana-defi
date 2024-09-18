@@ -1,7 +1,4 @@
- const api = "GUZRRQsyTorQJmW2" //'xkQnQpo4zBz43efH' //
-//0ZG9UIK1YpkEdp6d
-
-// 'pCdmc-vpYN9w2etM'
+ const api = "api"
 var myHeaders = new Headers();
 myHeaders.append("x-api-key", api);
 

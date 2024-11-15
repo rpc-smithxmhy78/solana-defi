@@ -98,8 +98,7 @@ async function subscribeCommand(client: Client, args: SubscribeRequest) {
       await new Promise((resolve) => setTimeout(resolve, 1000));
     }
   }
-}
-
+}  
 const client = new Client(
   'gRPC REGION URL',
   'gRPC TOKEN',

@@ -51,12 +51,6 @@ interface SubscribeRequest {
       if (data.account != undefined) {
        const info = await tOutPut(data);
        console.log(info)
-      //  console.log(
-      //   new Date(),
-      //   ":",
-      //   `New transaction https://translator.shyft.to/tx/${info.signature} \n`,
-      //   JSON.stringify(info, null, 2) + "\n",
-      // );
     }
 }catch(error){
   if(error){
@@ -113,24 +107,24 @@ const request: SubscribeRequest = {
         },
         {
           "memcmp": {
-            "offset": LIQUIDITY_STATE_LAYOUT_V4.offsetOf('marketProgramId').toString(), // Filter for only Raydium markets that contain references to Serum
+            "offset": LIQUIDITY_STATE_LAYOUT_V4.offsetOf('marketProgramId').toString(), 
             "base58": "srmqPvymJeFKQ4zGQed1GFppgkRHL9kaELCbyksJtPX"
           }
         },
         {
           "memcmp": {
-            "offset": LIQUIDITY_STATE_LAYOUT_V4.offsetOf('swapQuoteInAmount').toString(), // Hack to filter for only new tokens. There is probably a better way to do this
+            "offset": LIQUIDITY_STATE_LAYOUT_V4.offsetOf('swapQuoteInAmount').toString(), 
             "bytes": Uint8Array.from([0])
           }
          },
         {
           "memcmp": {
-            "offset": LIQUIDITY_STATE_LAYOUT_V4.offsetOf('swapBaseOutAmount').toString(), // Hack to filter for only new tokens. There is probably a better way to do this
+            "offset": LIQUIDITY_STATE_LAYOUT_V4.offsetOf('swapBaseOutAmount').toString(), 
             "bytes": Uint8Array.from([0])
           }
         }
       ],
-      "owner": ["675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"] // raydium program id to subscribe to
+      "owner": ["675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"] 
     }
   },
   "transactions": {},

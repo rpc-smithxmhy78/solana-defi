@@ -1,4 +1,4 @@
-# Solana gRPC transaction based latency checker for gRPC
+# Solana gRPC transaction based latency checker
 
 This is a solana latency checker based on Solana transactions. Transactions are continuously streamed from gRPC, and are pushed to a queue (fastq). Another service (worker) reads from the queue, and call getTransaction RPC method for each transaction, and compare the blocktimes. For best results, it is recommended this coded runs on the same geolocation of the gRPC we are streaming from.
 
